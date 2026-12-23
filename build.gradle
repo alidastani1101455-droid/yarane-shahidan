@@ -1,0 +1,8 @@
+dependencies {
+    implementation "com.github.cafebazaar.Poolakey:poolakey:[latest_version]"
+}
+repositories {
+        google()
+        jcenter()
+        maven { url 'https://jitpack.io' }
+    }

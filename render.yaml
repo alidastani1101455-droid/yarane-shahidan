@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: yarane-shahidan
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PUBLIC_BASE_URL
+        value: https://yarane-shahidan.ir
+      - key: PAYMENT_MODE
+        value: sandbox

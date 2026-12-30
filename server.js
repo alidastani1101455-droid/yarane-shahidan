@@ -4,11 +4,6 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, 'public');
-const { handlePaymentRequest, handlePaymentCallback } = require('./payment');
-const { analyzeFeedback, summarize } = require('./bots');
-const feedbackFile=path.join(__dirname,'data','feedbacks.json');
-function readFeedbacks(){try{return JSON.parse(fs.readFileSync(feedbackFile,'utf8'))}catch{return[]}}
-function writeFeedbacks(x){fs.mkdirSync(path.dirname(feedbackFile),{recursive:true});fs.writeFileSync(feedbackFile,JSON.stringify(x,null,2))}
 
 const mime = {
   '.html': 'text/html; charset=utf-8',
@@ -86,7 +81,7 @@ const server = http.createServer((req, res) => {
           body: JSON.stringify({
             model: process.env.OPENAI_MODEL || 'gpt-4.1-mini',
             store: false,
-            instructions: 'دستیار فارسی وب‌سایت هم‌سنگران آسمان هستید. مودب و دقیق پاسخ دهید. اطلاعات تاریخی یا وصیت‌نامه جعل نکنید.',
+            instructions: 'دستیار فارسی وب‌سایت همراه دانا هستید. مودب و دقیق پاسخ دهید. اطلاعات تاریخی یا وصیت‌نامه جعل نکنید.',
             input: message
           })
         });
@@ -113,29 +108,6 @@ const server = http.createServer((req, res) => {
     });
 
     return;
-  }
-
-
-  if(url.pathname==='/api/feedback'&&req.method==='POST'){
-    let b=''; req.on('data',c=>{b+=c; if(b.length>20000)req.destroy()});
-    req.on('end',()=>{ let fb={}; try{fb=JSON.parse(b)}catch{return out(res,400,{ok:false,error:'داده نامعتبر'})}
-      const clean=k=>String(fb[k]||'').replace(/<[^>]*>/g,'').trim().slice(0,2000);
-      const item={id:Date.now().toString(36),createdAt:new Date().toISOString(),type:clean('type'),name:clean('name'),contact:clean('contact').slice(0,120),message:clean('message'),martyrName:clean('martyrName'),martyrInfo:clean('martyrInfo'),story:clean('story'),sources:clean('sources'),audience:clean('audience'),status:'pending',analysis:null};
-      if(!item.message&&!item.martyrName) return out(res,400,{ok:false,error:'متن نظر یا نام شهید را بنویسید.'});
-      item.analysis=analyzeFeedback(item); const list=readFeedbacks(); list.push(item); writeFeedbacks(list);
-      out(res,201,{ok:true,item,summary:summarize(list)});
-    }); return;
-  }
-  if(url.pathname==='/api/feedback/summary'&&req.method==='GET'){ return out(res,200,{ok:true,summary:summarize(readFeedbacks())}); }
-  if(url.pathname==='/api/martyrs'&&req.method==='GET'){ try{return out(res,200,JSON.parse(fs.readFileSync(path.join(__dirname,'data','martyrs.json'),'utf8')))}catch{return out(res,500,{ok:false})} }
-
-  // ── Payment routes (POST request, GET callback) ──────────────────────
-  if (url.pathname === '/api/payment/request' && req.method === 'POST') {
-    return handlePaymentRequest(req, res);
-  }
-
-  if (url.pathname === '/api/payment/callback' && req.method === 'GET') {
-    return handlePaymentCallback(req, res);
   }
 
   if (!['GET', 'HEAD'].includes(req.method)) {
@@ -180,5 +152,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(process.env.PORT || 3000, '0.0.0.0', () => {
-  console.log('Yarane Shahidan server running');
+  console.log('Hamrah Dana server running');
 });

@@ -1,5 +1,5 @@
 {
-  "name": "yarane-shahidan",
+  "name": "hamrah-danaa-website",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -7,6 +7,5 @@
   },
   "engines": {
     "node": ">=18"
-  },
-  "description": "هم‌سنگران آسمان - یارانه شهيدان"
+  }
 }

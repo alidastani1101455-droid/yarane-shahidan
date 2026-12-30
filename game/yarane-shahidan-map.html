@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="نقشه راه یاران شهیدان — مسیر گام‌به‌گام همراهی، یادگیری، خدمت و زیارت معنوی">
+<title>نقشه راه یاران شهیدان | مسیر نور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&family=Amiri:400,700&display=swap" rel="stylesheet">
+<style>
+:root{--green-900:#062e23;--green-800:#0b4938;--green-600:#176b53;--gold:#c9a45c;--gold-2:#e6c87a;--cream:#fffaf0;--ink:#18332d;--muted:#64756f;--line:#dcc48a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:#eaf2ea;overflow-x:hidden}
+/* ===== زمینه مذهبی: اسلیمی + هندسه اسلامی ===== */
+.bg-pattern{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(circle at 85% -10%,#fff3cf 0,transparent 38%),
+ radial-gradient(circle at 8% 110%,#cfe6d8 0,transparent 45%),
+ linear-gradient(180deg,#f7f3e6,#e3efe4 55%,#dbe9dc)}
+.bg-pattern:before{content:"";position:absolute;inset:0;opacity:.11;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230b4938' stroke-width='1.4'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z M48 22 L74 48 L48 74 L22 48 Z M48 34 L62 48 L48 62 L34 48 Z'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3Cpath d='M0 0h24v24H0zM72 0h24v24H72zM0 72h24v24H0zM72 72h24v24H72z'/%3E%3C/g%3E%3C/svg%3E")}
+.bg-pattern:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 40%,rgba(6,46,35,.08))}
+.wrap{max-width:1080px;margin:auto;padding:18px 16px 60px}
+.basmala{font-family:Amiri,serif;text-align:center;color:var(--green-800);font-size:clamp(22px,4vw,34px);padding:14px 0 4px}
+.eyebrow{text-align:center;color:#9a7a33;font-weight:800;letter-spacing:.5px;font-size:13px}
+.hero{text-align:center;background:linear-gradient(160deg,rgba(255,253,244,.96),rgba(233,243,233,.94));border:2px solid var(--line);outline:4px double #c9a45c55;border-radius:28px;padding:34px 20px 28px;margin:12px 0 18px;box-shadow:0 18px 45px rgba(11,73,56,.14);position:relative}
+.hero:before,.hero:after{content:"۞";position:absolute;top:14px;color:var(--gold);font-size:22px}
+.hero:before{right:20px}.hero:after{left:20px}
+.hero h1{margin:6px 0 10px;font-size:clamp(28px,6vw,52px);font-weight:900;color:var(--green-800);line-height:1.25}
+.hero h1 span{color:#a8823a}
+.hero p{max-width:680px;margin:auto;color:var(--muted);line-height:2;font-size:16px}
+.verse{font-family:Amiri,serif;font-size:clamp(17px,3vw,22px);color:var(--green-800);background:#fff6dd;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px auto 0;max-width:720px;line-height:2}
+.verse small{display:block;font-family:Vazirmatn;font-size:12px;color:#9a7a33;margin-top:6px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{font:inherit;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.btn.primary{background:linear-gradient(120deg,var(--green-800),var(--green-600));color:#fff;border-color:var(--green-800)}
+.btn.ghost{background:#fff;color:var(--green-800)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,73,56,.18)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:rgba(255,255,255,.9);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;text-align:center;padding:16px 8px}
+.stat b{display:block;font-size:clamp(22px,4vw,32px);color:var(--green-800)}
+.stat small{color:var(--muted)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* ===== نقشه مسیر ===== */
+.panel{background:linear-gradient(150deg,#fffefa,#f6fbf3);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);margin:16px 0;box-shadow:0 14px 34px rgba(11,73,56,.09)}
+.panel h2{margin:0 0 6px;color:var(--green-800);font-size:clamp(21px,3.5vw,28px)}
+.panel .sub{color:var(--muted);line-height:1.9;margin:0 0 18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{font:inherit;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.chip.active{background:var(--green-800);color:#fff;border-color:var(--green-800)}
+.progress{height:10px;background:#e6eee7;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green-600));transition:width .5s}
+.progress-label{font-size:13px;color:var(--muted)}
+/* مسیر مارپیچ */
+.path-wrap{position:relative;margin-top:26px}
+.path-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.station{position:relative;z-index:1;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;margin:26px 0}
+.station .dot{width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#fffdf4,#e9f3e9);border:2px solid var(--gold);color:var(--green-800);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(11,73,56,.15);transition:.25s}
+.station .dot b{font-size:10px;color:#9a7a33}
+.station.done .dot{background:linear-gradient(145deg,var(--green-800),var(--green-600));color:#fff;border-color:var(--green-800)}
+.station.done .dot b{color:var(--gold-2)}
+.station .card{background:#fff;border:1px solid #e3ddc8;border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(11,73,56,.07)}
+.station .card h3{margin:0 0 6px;font-size:18px;color:var(--green-800)}
+.station .card p{margin:0;color:var(--muted);line-height:1.9;font-size:14px}
+.station .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;background:#f3ecd7;color:#7d6428;padding:5px 10px;border-radius:999px}
+.station .check{margin-top:12px;font:inherit;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;border:1px solid var(--green-600);background:#fff;color:var(--green-800);cursor:pointer}
+.station.done .check{background:var(--green-800);color:#fff}
+.station.locked{opacity:.45}.station.locked .dot{cursor:not-allowed}
+@media(max-width:560px){.station{grid-template-columns:52px 1fr}.station .dot{width:50px;height:50px;font-size:18px}}
+/* سه ستون ارزش‌ها */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.mini{background:#fff;border:1px solid #e8e0c8;border-radius:18px;padding:18px}
+.mini .ic{font-size:28px}.mini h3{margin:8px 0 6px;color:var(--green-800);font-size:17px}.mini p{margin:0;color:var(--muted);line-height:1.9;font-size:14px}
+.duas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(max-width:700px){.duas{grid-template-columns:1fr}}
+.dua{border-right:4px solid var(--gold);background:#fffaf0;border-radius:14px;padding:16px 18px}
+.dua p{font-family:Amiri,serif;font-size:17px;line-height:2;color:var(--green-800);margin:0}
+.dua small{color:#9a7a33;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:2;padding-top:18px}
+footer .orn{color:var(--gold);letter-spacing:8px}
+@media print{.controls,.cta,.check{display:none}.bg-pattern{position:absolute}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="eyebrow">۞ &nbsp;یاران شهیدان&nbsp; ۞</div>
+
+  <section class="hero">
+    <h1>نقشه راه <span>یاران شهیدان</span></h1>
+    <p>مسیری گام‌به‌گام از آشنایی تا همراهی؛ از شنیدن نام شهید تا قدم‌گذاشتن در راه او.
+       هر ایستگاه، یک نیت است؛ هر قدم، یک عهد.</p>
+    <div class="verse">«مِنَ الْمُؤْمِنِينَ رِجَالٌ صَدَقُوا مَا عَاهَدُوا اللَّهَ عَلَيْهِ»
+      <small>سورهٔ احزاب، آیهٔ ۲۳ — از مؤمنان مردانی‌اند که به عهدی که با خدا بستند وفا کردند</small></div>
+    <div class="cta">
+      <a class="btn primary" href="#map">شروع مسیر ←</a>
+      <a class="btn ghost" href="#values">ارزش‌های مسیر</a>
+      <a class="btn ghost" href="#duas">دعاها و زیارت‌نامه‌ها</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>۷</b><small>ایستگاه مسیر</small></div>
+    <div class="stat"><b>۴</b><small>هفتهٔ همراهی</small></div>
+    <div class="stat"><b>۱۲</b><small>دعای روزانه</small></div>
+    <div class="stat"><b>۱</b><small>عهد با شهید</small></div>
+  </div>
+
+  <section class="panel" id="map">
+    <h2>🗺️ نقشهٔ مسیر نور</h2>
+    <p class="sub">ایستگاه‌ها را به ترتیب طی کنید. با علامت‌زدن هر ایستگاه، پیشرفت شما ذخیره می‌شود (در مرورگر شما).</p>
+    <div class="controls" id="filters">
+      <button class="chip active" data-f="all">همهٔ مسیر</button>
+      <button class="chip" data-f="heart">قلبی و معنوی</button>
+      <button class="chip" data-f="action">عملی و خدمتی</button>
+    </div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="progress-label" id="plabel">۰ از ۷ ایستگاه کامل شده است</div>
+    <div class="path-wrap" id="stations"></div>
+  </section>
+
+  <section class="panel" id="values">
+    <h2>۞ ارزش‌های این راه</h2>
+    <p class="sub">سه چراغی که در تمام مسیر روشن‌اند:</p>
+    <div class="grid3">
+      <div class="mini"><div class="ic">🕊️</div><h3>وفاداری به عهد</h3><p>شهید رفت تا راه بماند؛ ما می‌مانیم تا نامش زنده بماند. وفاداری، کوچک‌ترین کار نیست؛ هر روزه است.</p></div>
+      <div class="mini"><div class="ic">📿</div><h3>ذكر و دعا</h3><p>با ذکر شروع می‌کنیم و با دعا به پایان می‌رسانیم؛ که راه شهیدان با نور دعا روشن شده است.</p></div>
+      <div class="mini"><div class="ic">🤲</div><h3>خدمت به خانوادهٔ شهید</h3><p>یاری‌رساندن به خانوادهٔ شهدا، ادامهٔ همان راهی است که شهید برایش جان داد: خدمت به مردم.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="duas">
+    <h2>📿 دعاهای راه</h2>
+    <p class="sub">برای شروع و پایان هر ایستگاه:</p>
+    <div class="duas">
+      <div class="dua"><p>اللَّهُمَّ اجْعَلْ قُبُورَ شُهَدَائِنَا رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ</p><small>خدایا قبرهای شهیدان ما را باغی از باغ‌های بهشت قرار ده</small></div>
+      <div class="dua"><p>رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</p><small>پروردگارا، از ما بپذیر؛ که تو شنوا و دانایی — بقره ۱۲۷</small></div>
+      <div class="dua"><p>سَلَامٌ عَلَيْكُمْ بِمَا صَبَرْتُمْ فَنِعْمَ عُقْبَى الدَّارِ</p><small>سلام بر شما به پاس صبرتان؛ چه نیکوست سرانجام آن سرا — رعد ۲۴</small></div>
+      <div class="dua"><p>إِنَّ اللَّهَ مَعَ الصَّابِرِينَ</p><small>همانا خدا با صابران است — بقره ۱۵۳</small></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>✅ چک‌لیست همراه مسیر</h2>
+    <p class="sub">پیش از شروع، این‌ها را آماده کنید:</p>
+    <div class="grid3" style="grid-template-columns:1fr">
+      <div class="mini"><p>📱 موبایل با شارژ کامل &nbsp;•&nbsp; 🕌 مکان آرام برای دعا &nbsp;•&nbsp; 📖 یک جزء قرآن &nbsp;•&nbsp; 🕯️ نیت خالص &nbsp;•&nbsp; ✍️ دفتر یادداشت عهد</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="orn">❈ ❖ ❈</div>
+    <p>یاران شهیدان — راهی به‌ سوی نور<br>
+    این صفحه را می‌توانید مستقیم در سایت خود قرار دهید یا به‌صورت لینک جداگانه منتشر کنید.</p>
+    <p style="font-size:12px">ساخته‌شده با نیت خیر ۞ &nbsp;•&nbsp; اللّهم صلّ علی محمّد و آل محمّد</p>
+  </footer>
+</main>
+
+<script>
+var STATIONS=[
+ {icon:"🌱",title:"ایستگاه ۱ — آشنایی با شهید",cat:"heart",text:"نام، تصویر و وصیت‌نامهٔ شهید را با احترام بخوانید. با خانوادهٔ او آشنا شوید و داستان زندگی‌اش را بشنوید.",tags:["شنیدن","احترام","وصیت‌نامه"]},
+ {icon:"📖",title:"ایستگاه ۲ — خواندن وصیت‌نامه",cat:"heart",text:"وصیت‌نامه را آرام و با تدبر بخوانید؛ سه جملهٔ طلایی را یادداشت کنید و برایشان دعا کنید.",tags:["تدبر","یادداشت","دعا"]},
+ {icon:"🕌",title:"ایستگاه ۳ — زیارت و نماز",cat:"heart",text:"در آرامگاه یا یادمان شهید حاضر شوید؛ دو رکعت نماز هدیه کنید و زیارت‌نامهٔ شهدا را بخوانید.",tags:["زیارت","نماز هدیه","زیارت‌نامه"]},
+ {icon:"🤲",title:"ایستگاه ۴ — خدمت به خانواده",cat:"action",text:"به خانوادهٔ شهید سر بزنید؛ در کاری کوچک اما واقعی یاری برسانید. خدمت، ادامهٔ راه شهید است.",tags:["دیدار","خدمت","یاری"]},
+ {icon:"🌿",title:"ایستگاه ۵ — کار خیر به نام شهید",cat:"action",text:"یک کار خیر ماندگار به نام شهید انجام دهید: درخت‌کاری، آزادسازی زندانی، کتاب برای کتابخانهٔ مدرسه…",tags:["صدقهٔ جاریه","کار خیر"]},
+ {icon:"📿",title:"ایستگاه ۶ — چهل روز دعا",cat:"heart",text:"چهل روز، هر روز یک دعا برای شهید و خانواده‌اش. این چهل، پیمان قلبی شماست.",tags:["چهل روز","دعای روزانه"]},
+ {icon:"🏁",title:"ایستگاه ۷ — عهد و همراهی همیشگی",cat:"action",text:"در دفتر عهد بنویسید چه خواهید کرد تا نام شهید زنده بماند؛ و هر سال در سالگردش این عهد را تازه کنید.",tags:["عهدنامه","سالگرد","تداوم"]}
+];
+var KEY="yarane-shahidan-progress-v1";
+var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var el=document.getElementById("stations"), filter="all";
+function render(){
+ el.innerHTML="";
+ STATIONS.forEach(function(s,i){
+   if(filter!=="all"&&s.cat!==filter)return;
+   var isDone=!!done[i];
+   var locked=false;
+   for(var j=0;j<i;j++){if(!done[j]){locked=true;break}}
+   var d=document.createElement("div");
+   d.className="station"+(isDone?" done":"")+(locked&&!isDone?" locked":"");
+   d.innerHTML='<div class="dot" title="ایستگاه '+(i+1)+'">'+s.icon+"<b>ایستگاه "+(i+1)+"</b></div>"+
+     '<div class="card"><h3>'+s.title+'</h3><p>'+s.text+'</p><div class="tags">'+
+     s.tags.map(function(t){return '<span class="tag">'+t+"</span>"}).join("")+
+     '</div><button class="check" '+(locked&&!isDone?"disabled":"")+'>'+
+     (isDone?"✓ کامل شد — برای بازگشت کلیک کنید":locked?"🔒 ابتدا ایستگاه قبل را کامل کنید":"✓ این ایستگاه را کامل کردم")+"</button></div>";
+   d.querySelector(".check").onclick=function(){done[i]=!done[i];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render()};
+   d.querySelector(".dot").onclick=d.querySelector(".check").onclick;
+   el.appendChild(d);
+ });
+ var n=Object.keys(done).filter(function(k){return done[k]}).length;
+ document.getElementById("bar").style.width=(n/7*100)+"%";
+ document.getElementById("plabel").textContent=n+" از ۷ ایستگاه کامل شده است"+(n===7?" — آفرین! مسیر کامل شد 🌹":"");
+}
+document.getElementById("filters").addEventListener("click",function(e){
+ if(e.target.className.indexOf("chip")<0)return;
+ filter=e.target.dataset.f;
+ document.querySelectorAll("#filters .chip").forEach(function(c){c.classList.toggle("active",c===e.target)});
+ render();
+});
+render();
+</script>
+</body>
+</html>
